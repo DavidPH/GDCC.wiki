@@ -1,0 +1,1 @@
+Welcome to the GDCC wiki, a repository of knowledge on how to use GDCC and how it relates to the languages it implements and engines it targets.
