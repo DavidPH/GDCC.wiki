@@ -42,6 +42,19 @@ For call types that do not support optional arguments (StdCall and StkCall), opt
 initialization (numeric types are zero and pointers are NULL).
 ```
 
+`alloc_Aut(p1)`:
+```
+For functions (of ScriptI, ScriptS, SScriptI or SScriptS call type), p1 is an integer that sets the automatic storage stack size.
+Default is 1000, and 0 effectively disables automatic storage for the function.
+```
+
+`no_init_delay`:
+```
+For functions (of ScriptI, ScriptS, SScriptI or SScriptS call type) with an ENTER or OPEN script type, disables the implicit
+1-tic delay to wait for the static initialization scripts to execute. Static storage objects may not be initialized at the
+time of execution, however.
+```
+
 `delay`:
 ```
 Marks a function as potentially delaying execution when called.
