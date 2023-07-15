@@ -94,3 +94,9 @@ For objects and functions, argument 1 is a string that specifies the language li
 ### return:
 
 For ASM statements, indicates that the statement contains a return.
+
+# Types
+* `_Accum` / `__fixed` - q16.16 fixed point number. Shorter aliases are defined in `stdfix.h`. Equivalent to the fixed point type in ZDACS.
+* `__str_ent *` / `__str` - Pointer to the ACS string table. Equivalent to the string type in ACS.
+* `__str_ent` - Abstract type that simply exists to represent ACS string table pointers as pointers.
+* `__div_t` - return type of the `__div` expression, a struct type with two members corresponding to it's own type. As with the `int` type, it may be combined with `long`, `signed` and `unsigned` to alter the members' type.
