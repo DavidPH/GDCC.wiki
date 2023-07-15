@@ -2,7 +2,7 @@ GDCC-CC currently targets C11 compliance.
 
 # Unimplemented standard features
 * Variable Length Arrays
-* Most Complex number operations
+* Complex numbers
 * threads.h and stdatomic.h
 * tgmath.h (_Generic is implemented, however)
 
