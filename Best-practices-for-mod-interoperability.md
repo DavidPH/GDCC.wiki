@@ -4,9 +4,10 @@ GDCC-CC implements the global address space (where all objects reside in and poi
 # Solutions
 To solve this, an approach that does not sacrifice many features can be used. By compiling `libc` and `libGDCC` into a separate module, and including it in the project under the name `libc.o`, only the latest `libc.o` will take precedence and all modules linking to it dynamically will use that instead. The minimum static allocation address should also be increased to leave room for mods needing it.
 The recommended setup is:
+
 `gdcc-makelib --alloc-minimum Sta "" 100000 --target-engine Zandronum -o libc.o libGDCC libc`
 
-The lower 100k words are available on the global address space, so there is more than enough space for any mods that require static storage.
+The lower 100k words are available on the global address space, so there is more than enough space for most mods that would require static storage.
 The resulting libc.o can be directly included in the `acs/` folder of the project and linked to with `-llibc`
 
 This does not take care of everything, though. All statically allocated objects in the global address space will still potentially allocate over other mod's statically allocated objects. The easiest fix if the objects do not need to be pointed to is simply making a module-specific address space and defining them there. For example:
