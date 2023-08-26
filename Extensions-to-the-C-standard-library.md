@@ -34,4 +34,4 @@ GDCC provides two more string conversion functions, `strtoi` and `strtoui`. They
 * `int strtoi(char const *restrict nptr, char **restrict endptr, int base);`
 * `unsigned int strtoui(char const *restrict nptr, char **restrict endptr, int base);`
 
-If no conversion could be performed, `0` is returned. If the correct value is outside the range of representable values, INT_MAX, INT_MIN, or UINT_MAX is returned (according to the return type and sign of the value, if any), and the value of the macro ERANGE is stored in errno.
+If no conversion could be performed, `0` is returned. If the correct value is outside the range of representable values, `INT_MAX`, `INT_MIN`, or `UINT_MAX` is returned (according to the return type and sign of the value, if any), and the value of the macro `ERANGE` is stored in errno.
