@@ -1,5 +1,4 @@
 # stdio.h extensions
-
 ## Print format specifiers
 GDCC only adds one conversion specifier, `S`, and implements all other needed features as length modifiers, to avoid using up more conversion specifiers.
 
@@ -28,3 +27,11 @@ Identical to `printf`, except the output is written to the native print buffer (
 * `int __nprintf_str(char __str_ars const *restrict format, ...)` - ACS string variant.
 * `int __vnprintf(char __str_ars const *restrict format, va_list arg)` - like vprintf, but writes to the native print buffer.
 * `int __vnprintf_str(char __str_ars const *restrict format, va_list arg)` - ACS string variant.
+
+# stdlib.h extensions
+## String conversion functions
+GDCC provides two more string conversion functions, `strtoi` and `strtoui`. They're identical to `strtol` and `strtoul`, but the intial portion of the string is converted to `int` and `unsigned int`, respectively.
+* `int strtoi(char const *restrict nptr, char **restrict endptr, int base);`
+* `unsigned int strtoui(char const *restrict nptr, char **restrict endptr, int base);`
+
+If no conversion could be performed, `0` is returned. If the correct value is outside the range of representable values, INT_MAX, INT_MIN, or UINT_MAX is returned (according to the return type and sign of the value, if any), and the value of the macro ERANGE is stored in errno.
