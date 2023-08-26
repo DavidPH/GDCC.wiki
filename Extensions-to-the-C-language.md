@@ -100,3 +100,53 @@ For ASM statements, indicates that the statement contains a return.
 * `__str_ent *` / `__str` - Pointer to the ACS string table. Equivalent to the string type in ACS.
 * `__str_ent` - Abstract type that simply exists to represent ACS string table pointers as pointers.
 * `__div_t` - return type of the `__div` expression, a struct type with two members corresponding to it's own type. As with the `int` type, it may be combined with `long`, `signed` and `unsigned` to alter the members' type.
+
+# Address spaces
+To take full advantage of all kinds of storage in the ACS VM, GDCC has Embedded C address spaces.
+By default, everything is stored in a global array (which by default is global array 0, but can be changed with the `--bc-zdacs-Sta-array` command line parameter), and this is where all pointers point to by default.
+However address spaces allow storing objects in **loc**al ("script" scope) **mod**ule ("map" scope), **hub** ("world" scope) and other **g**lo**b**a**l** arrays and variables.
+
+To declare an object inside a particular address space, simply prefix the object declaration as with storage-class specifiers:
+```c
+<address space> int test
+```
+To declare a pointer to a particular address space, include the address space name between the object type and the `*` in the declaration.
+```c
+int <address space> *test
+```
+
+These are all the intrinsic address space types:
+`reg` types span all variables (registers) of their type, as opposed to arrays. Usually only useful for interoperability with ACS or extreme performance requirements.
+* `__loc_reg`
+* `__mod_reg`
+* `__hub_reg`
+* `__gbl_reg`
+
+`ars` types span all arrays of their type. Largely for internal use, not often useful for user code.
+* `__mod_ars`
+* `__hub_ars`
+* `__gbl_ars`
+* `__str_ars` - the result of `__str` plus an integer. A pointer to an ACS string plus an offset into that string. Comparatively useful.
+
+`arr` types allocate only one array of their type. These require an `__addrdef` to actually reserve the relevant array, and then the defined address space can be used as usual.
+* `__loc_arr`
+* `__mod_arr`
+* `__hub_arr`
+* `__gbl_arr`
+
+The `__addrdef` syntax is as follows:
+```c
+__addrdef <arr type> <new address space name>
+```
+
+As an example. This defines a `__mod_arr` (module array) address space named `test_mod`, and a few variables inside it.
+```c
+__addrdef __mod_arr test_mod;
+test_mod int AnArray[10];
+test_mod __str SomeString;
+test_mod int test_mod *APointer;
+
+/* This pointer points inside the test_mod address space, but is not itself stored in it.
+* In contrast to APointer above which both points into test_mod and is stored in it. */
+int test_mod *APointerInSta;
+```
