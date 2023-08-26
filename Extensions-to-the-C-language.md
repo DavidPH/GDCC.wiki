@@ -95,6 +95,13 @@ For objects and functions, argument 1 is a string that specifies the language li
 
 For ASM statements, indicates that the statement contains a return.
 
+# Expressions
+## __div
+```c
+__div(<integer type>, <integer type>)
+```
+Returns a `__div_t` object with two members containing the quotient and remainder of the division.
+
 # Types
 * `_Accum` / `__fixed` - q16.16 fixed point number. Shorter aliases are defined in `stdfix.h`. Equivalent to the fixed point type in ZDACS. Can be prefixed with `long` for a q32.32 fixed point type. Literals of this type are suffixed with the letter `k`, or `lk` for long fixed.
 * `__str_ent *` / `__str` - Pointer to the ACS string table. Equivalent to the string type in ACS. Strings of this type must be prefixed with the letter `s`.
