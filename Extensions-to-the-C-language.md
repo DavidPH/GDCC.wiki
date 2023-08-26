@@ -96,10 +96,10 @@ For objects and functions, argument 1 is a string that specifies the language li
 For ASM statements, indicates that the statement contains a return.
 
 # Types
-* `_Accum` / `__fixed` - q16.16 fixed point number. Shorter aliases are defined in `stdfix.h`. Equivalent to the fixed point type in ZDACS.
-* `__str_ent *` / `__str` - Pointer to the ACS string table. Equivalent to the string type in ACS.
+* `_Accum` / `__fixed` - q16.16 fixed point number. Shorter aliases are defined in `stdfix.h`. Equivalent to the fixed point type in ZDACS. Can be prefixed with `long` for a q32.32 fixed point type. Literals of this type are suffixed with the letter `k`, or `lk` for long fixed.
+* `__str_ent *` / `__str` - Pointer to the ACS string table. Equivalent to the string type in ACS. Strings of this type must be prefixed with the letter `s`.
 * `__str_ent` - Abstract type that simply exists to represent ACS string table pointers as pointers.
-* `__div_t` - return type of the `__div` expression, a struct type with two members corresponding to it's own type. As with the `int` type, it may be combined with `long`, `signed` and `unsigned` to alter the members' type.
+* `__div_t` - return type of the `__div` expression, a struct type with two members (`rem`, for the remainder of the division, and `quot`, for the quotient of the division) corresponding to it's own type. As with the `int` type, it may be combined with `long`, `signed` and `unsigned` to alter the members' type.
 
 # Address spaces
 To take full advantage of all kinds of storage in the ACS VM, GDCC has Embedded C address spaces.
@@ -151,3 +151,30 @@ test_mod int test_mod *APointer;
 * In contrast to APointer above which both points into test_mod and is stored in it. */
 int test_mod *APointerInSta;
 ```
+
+# Pragma directives
+### ACS Library
+```c
+#pragma ACS library <string>
+```
+`<string>` is the name of an ACS library to link to at load-time. Objects declared `extern` not provided during compilation will be searched for inside any ACS libraries specified with this pragma or the `-l` command line argument.
+
+### GDCC FIXED_LITERAL
+```c
+#pragma GDCC FIXED_LITERAL <ON/OFF>
+```
+When `ON`, all floating point literals that don't end with `f`/`F` (for `float` type), `l`/`L` (for `double` type) or `ll`/`LL` (for `long double` type), will be interpreted as being `_Accum`/`__fixed` type.
+Otherwise, when `OFF` (the default), floating point literals are handled as normal in C.
+
+### GDCC STRENT_LITERAL
+```c
+#pragma GDCC STRENT_LITERAL <ON/OFF>
+```
+When `ON`, all string literals that aren't suffixed with `S` (for `char[]` type), are interpreted as being of `__str_ent` type.
+Otherwise, when `OFF` (the default), string literals are handled as normal in C.
+
+### GDCC state
+```c
+#pragma GDCC state <save/restore>
+```
+Saves the current state of set pragmas. Restore restores the last saved state.
