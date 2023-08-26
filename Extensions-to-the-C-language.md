@@ -106,16 +106,7 @@ To take full advantage of all kinds of storage in the ACS VM, GDCC has Embedded 
 By default, everything is stored in a global array (which by default is global array 0, but can be changed with the `--bc-zdacs-Sta-array` command line parameter), and this is where all pointers point to by default.
 However address spaces allow storing objects in **loc**al ("script" scope) **mod**ule ("map" scope), **hub** ("world" scope) and other **g**lo**b**a**l** arrays and variables.
 
-To declare an object inside a particular address space, simply prefix the object declaration as with storage-class specifiers:
-```c
-<address space> int test
-```
-To declare a pointer to a particular address space, include the address space name between the object type and the `*` in the declaration.
-```c
-int <address space> *test
-```
-
-These are all the intrinsic address space types:
+## Intrinsic address space types
 `reg` types span all variables (registers) of their type, as opposed to arrays. Usually only useful for interoperability with ACS or extreme performance requirements.
 * `__loc_reg`
 * `__mod_reg`
@@ -129,15 +120,25 @@ These are all the intrinsic address space types:
 * `__str_ars` - the result of `__str` plus an integer. A pointer to an ACS string plus an offset into that string. Comparatively useful.
 
 `arr` types allocate only one array of their type. These require an `__addrdef` to actually reserve the relevant array, and then the defined address space can be used as usual.
-* `__loc_arr`
-* `__mod_arr`
+* `__loc_arr` - Useful for local function arrays.
+* `__mod_arr` - Very useful to avoid conflicts with other mods that would otherwise use the same space in the default address space.
 * `__hub_arr`
 * `__gbl_arr`
 
+## Syntax
+To declare an object inside a particular address space, simply prefix the object declaration as with storage-class specifiers:
+```c
+<address space> int test
+```
+To declare a pointer to a particular address space, include the address space name between the object type and the `*` in the declaration.
+```c
+int <address space> *test
+```
 The `__addrdef` syntax is as follows:
 ```c
 __addrdef <arr type> <new address space name>
 ```
+`__addrdef` is only required for the `__*_arr` types.
 
 As an example. This defines a `__mod_arr` (module array) address space named `test_mod`, and a few variables inside it.
 ```c
