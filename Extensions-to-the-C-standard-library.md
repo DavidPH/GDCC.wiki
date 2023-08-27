@@ -1,6 +1,9 @@
 # stdio.h extensions
 ## Print format specifiers
-GDCC only adds one conversion specifier, `S`, and implements all other needed features as length modifiers, to avoid using up more conversion specifiers.
+GDCC supports the Embedded C conversion specifiers, `r`/`R` (for signed/unsigned `_Fract`) and `k`/`K` (for signed/unsigned `_Accum`/`__fixed`).
+They can use the standard length modifiers `h` (for short fixed point arguments) and `l` (for long fixed point arguments).
+
+GDCC only adds one conversion specifier of it's own, `S`, and implements all other needed features as length modifiers, to avoid using up more conversion specifiers.
 
 * When no length modifier is present (`%S`), the expected argument is of type `__str`/`__str_ent *` and is an ACS string to be printed. Corresponds to the `s` cast type in ACS.
 
@@ -35,3 +38,5 @@ GDCC provides two more string conversion functions, `strtoi` and `strtoui`. They
 * `unsigned int strtoui(char const *restrict nptr, char **restrict endptr, int base);`
 
 If no conversion could be performed, `0` is returned. If the correct value is outside the range of representable values, `INT_MAX`, `INT_MIN`, or `UINT_MAX` is returned (according to the return type and sign of the value, if any), and the value of the macro `ERANGE` is stored in errno.
+
+The primary reason for `strtoi` and `strtoui` is that they're faster than the equivalent standard `long` functions. Since the ACS VM doesn't support any types larger than 32-bits, GDCC needs to emulate the appropriate operations on them.
