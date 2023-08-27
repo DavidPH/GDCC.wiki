@@ -105,7 +105,7 @@ Returns a `__div_t` object with two members containing the quotient and remainde
 # Types
 * `_Accum` / `__fixed` - q16.16 fixed point number. Shorter aliases are defined in `stdfix.h`. Equivalent to the fixed point type in ZDACS. Can be prefixed with `long` for a q32.32 fixed point type, and can additionally be `unsigned`. Literals of this type are suffixed with the letter `k`/`K` (signed/unsigned respectively), or `lk`/`LK` for (signed/unsigned) long fixed, like so: `1.0k`.
 
-* `_Fract` - A fractional number with no integral part. It's values range between -1.0 and 1.0 (not inclusive). Can be `unsigned`. Literals of this type are suffixed with the letter `r`/`R` for (signed/unsigned respectively), or `lr`/`LR` for (signed/unsigned) long fract.
+* `_Fract` - A fractional number with no integral part. It's values range between -1.0 and 1.0 (not inclusive). Can be prefixed with `long` for a 64-bit fractional type, and can additionally be `unsigned`. Literals of this type are suffixed with the letter `r`/`R` for (signed/unsigned respectively), or `lr`/`LR` for (signed/unsigned) long fract.
 
 * `__str_ent *` / `__str` - Pointer to the ACS string table. Equivalent to the string type in ACS. String literals of this type must be prefixed with the letter `s`, like so: `s"string"`. An uppercase S instead means explicitly of type `char[]` like in C.
 
