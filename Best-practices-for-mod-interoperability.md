@@ -44,3 +44,22 @@ void mymod_globals_init ()
 }
 ```
 The specific address allocation is required to allow other modules to link to the struct properly (this doesn't automatically happen with GDCC-CC, it's not reasonably possible with the default address space implementation).
+
+# Other things to be aware of
+## C strings and ACS strings
+C string literals need to statically allocate space on the global address space. The starting address can't be modified (outside of changing the allocation base for the whole module), so they may easily clash with other mods using static storage.
+The easiest fix is to simply use `#pragma GDCC STRENT_LITERAL ON` and use ACS strings where possible (and the `_str` variants of the C print functions). This comes with the caveat of not being able to directly use C string functions.
+
+If using C string functions is required, there's other possible workarounds.
+```c
+char string[] = "test C string";
+```
+won't allocate any space for the string literal, only the array. So the array can have an address attribute specifying a custom start address, or alternatively be declared inside a function which will dynamically allocate it (but will of course only last as long as the function itself does).
+
+An ACS string could also be converted to C, using `__sprintf_str` (or doing the conversion manually), for example this:
+```c
+__str myAcsString = s"this is a test string";
+
+char *myCString = malloc(ACS_StrLen(myAcsString) + 1); /* add one to account for the null terminator */
+__sprintf_str(myCString, s"%S", myAcsString);
+```
