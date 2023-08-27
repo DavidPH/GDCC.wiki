@@ -1,7 +1,7 @@
 # stdio.h extensions
 ## Print format specifiers
 GDCC supports the Embedded C conversion specifiers, `r`/`R` (for signed/unsigned `_Fract`) and `k`/`K` (for signed/unsigned `_Accum`/`__fixed`).
-They can use the standard length modifiers `h` (for short fixed point arguments) and `l` (for long fixed point arguments).
+They can use the standard length modifier `l` for `long` fixed point arguments.
 
 GDCC only adds one conversion specifier of it's own, `S`, and implements all other needed features as length modifiers, to avoid using up more conversion specifiers.
 
