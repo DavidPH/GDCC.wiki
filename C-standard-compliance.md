@@ -8,7 +8,7 @@ GDCC-CC currently targets C11 compliance.
 
 ## Unimplemented features on certain targets
 ### ZDoom
-* `fopen` (POSIX fmemopen is available)
+* `fopen` (POSIX `fmemopen` is available)
 
 # Other quirks
 * `char`/`short`/`int` are all 32-bit in ACS as the smallest addressable unit there is 32-bits. This is entirely permissible by the standard.
