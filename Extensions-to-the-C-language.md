@@ -52,13 +52,13 @@ All of these affect the script the same as in ACC. Multiple script attributes ca
 ### optional_args:
 
 For functions, argument 1 is a string that sets the amount of optional arguments (starting from the last one and counting until the first).
-For call types that do not support optional arguments (`StdCall` and `StkCall`), optional arguments are replaced as if by static
+For call types that do not support optional arguments (`StdCall`, `StkCall` and `AsmFunc`), optional arguments are replaced as if by static
 initialization (numeric types are zero and pointers are NULL).
 
 ### alloc_Aut:
 
 For functions (of `ScriptI`, `ScriptS`, `SScriptI` or `SScriptS` call type), argument 1 is an integer that sets the automatic storage stack size.
-Default is 1000, and 0 effectively disables automatic storage for the function.
+Default is 4096 (can be modified with the `--alloc-Aut` command line parameter), and 0 effectively disables automatic storage for the function.
 
 ### no_init_delay:
 
@@ -98,13 +98,13 @@ For ASM statements, indicates that the statement contains a return.
 # Expressions
 ## __div
 ```c
-__div(<integer type>, <integer type>)
+__div(<int>, <int>)
 ```
 Returns a `__div_t` object with two members containing the quotient and remainder of the division.
 
 # Types
-* `_Accum` / `__fixed` - q16.16 fixed point number. Shorter aliases are defined in `stdfix.h`. Equivalent to the fixed point type in ZDACS. Can be prefixed with `long` for a q32.32 fixed point type. Literals of this type are suffixed with the letter `k`, or `lk` for long fixed.
-* `__str_ent *` / `__str` - Pointer to the ACS string table. Equivalent to the string type in ACS. Strings of this type must be prefixed with the letter `s`.
+* `_Accum` / `__fixed` - q16.16 fixed point number. Shorter aliases are defined in `stdfix.h`. Equivalent to the fixed point type in ZDACS. Can be prefixed with `long` for a q32.32 fixed point type. Literals of this type are suffixed with the letter `k`/`K`, or `lk`/`LK` for long fixed, like so: `1.0k`.
+* `__str_ent *` / `__str` - Pointer to the ACS string table. Equivalent to the string type in ACS. String literals of this type must be prefixed with the letter `s`, like so: `s"string"`. An uppercase S instead means explicitly of type `char[]` like in C.
 * `__str_ent` - Abstract type that simply exists to represent ACS string table pointers as pointers.
 * `__div_t` - return type of the `__div` expression, a struct type with two members (`rem`, for the remainder of the division, and `quot`, for the quotient of the division) corresponding to it's own type. As with the `int` type, it may be combined with `long`, `signed` and `unsigned` to alter the members' type.
 
@@ -133,14 +133,20 @@ However address spaces allow storing objects in **loc**al ("script" scope) **mod
 * `__gbl_arr`
 
 ## Syntax
-To declare an object inside a particular address space, simply prefix the object declaration as with storage-class specifiers:
+To declare an object inside a particular address space, simply suffix the type in an object declaration as with `const` (while it can be a prefix instead, when declaring a pointer this would instead declare a pointer to the address space, but not stored in the address space, which may be confusing):
 ```c
-<address space> int test
+int <address space> test
 ```
+in the case of a pointer (only changing it's storage, not the address space it points to), the address space name must go after the `*`.
+```c
+int *<address space> test
+```
+
 To declare a pointer to a particular address space, include the address space name between the object type and the `*` in the declaration.
 ```c
 int <address space> *test
 ```
+
 The `__addrdef` syntax is as follows:
 ```c
 __addrdef <arr type> <new address space name>
@@ -150,9 +156,9 @@ __addrdef <arr type> <new address space name>
 As an example. This defines a `__mod_arr` (module array) address space named `test_mod`, and a few variables inside it.
 ```c
 __addrdef __mod_arr test_mod;
-test_mod int AnArray[10];
-test_mod __str SomeString;
-test_mod int test_mod *APointer;
+int test_mod AnArray[10];
+__str test_mod SomeString;
+int test_mod* test_mod APointer;
 
 /* This pointer points inside the test_mod address space, but is not itself stored in it.
 * In contrast to APointer above which both points into test_mod and is stored in it. */
@@ -170,7 +176,7 @@ int test_mod *APointerInSta;
 ```c
 #pragma GDCC FIXED_LITERAL <ON/OFF>
 ```
-When `ON`, all floating point literals that don't end with `f`/`F` (for `float` type), `l`/`L` (for `double` type) or `ll`/`LL` (for `long double` type), will be interpreted as being `_Accum`/`__fixed` type.
+When `ON`, all floating point literals that don't end with `f`/`F` (for `float` type), `lf`/`LF` (for `double` type) or `llf`/`LLF` (for `long double` type), will be interpreted as being `_Accum`/`__fixed` type.
 Otherwise, when `OFF` (the default), floating point literals are handled as normal in C.
 
 ### GDCC STRENT_LITERAL
