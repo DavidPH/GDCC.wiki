@@ -1,7 +1,7 @@
 # Attributes
 Attributes allow you to specify some special properties for a function or object.
 GDCC supports both the GCC syntax:
-`__attribute__((comma separated list of attributes))` and more concise C++ syntax `[[comma separated list of attributes]]`. Both are placed immediately before the declaration of the target objects.
+`__attribute__((comma separated list of attributes))` and more concise C++ syntax `[[comma separated list of attributes]]`. Both are usually placed immediately before the declaration of the target objects (more specifically, C++ rules are used for associating attributes).
 
 ## Function attributes
 
@@ -103,9 +103,14 @@ __div(<int>, <int>)
 Returns a `__div_t` object with two members containing the quotient and remainder of the division.
 
 # Types
-* `_Accum` / `__fixed` - q16.16 fixed point number. Shorter aliases are defined in `stdfix.h`. Equivalent to the fixed point type in ZDACS. Can be prefixed with `long` for a q32.32 fixed point type. Literals of this type are suffixed with the letter `k`/`K` (signed/unsigned respectively), or `lk`/`LK` for (signed/unsigned) long fixed, like so: `1.0k`.
+* `_Accum` / `__fixed` - q16.16 fixed point number. Shorter aliases are defined in `stdfix.h`. Equivalent to the fixed point type in ZDACS. Can be prefixed with `long` for a q32.32 fixed point type, and can additionally be `unsigned`. Literals of this type are suffixed with the letter `k`/`K` (signed/unsigned respectively), or `lk`/`LK` for (signed/unsigned) long fixed, like so: `1.0k`.
+
+* `_Fract` - A fractional number with no integral part. It's values range between -1.0 and 1.0 (not inclusive). Can be `unsigned`. Literals of this type are suffixed with the letter `r`/`R` for (signed/unsigned respectively), or `lr`/`LR` for (signed/unsigned) long fract.
+
 * `__str_ent *` / `__str` - Pointer to the ACS string table. Equivalent to the string type in ACS. String literals of this type must be prefixed with the letter `s`, like so: `s"string"`. An uppercase S instead means explicitly of type `char[]` like in C.
+
 * `__str_ent` - Abstract type that simply exists to represent ACS string table pointers as pointers.
+
 * `__div_t` - return type of the `__div` expression, a struct type with two members (`rem`, for the remainder of the division, and `quot`, for the quotient of the division) corresponding to it's own type. As with the `int` type, it may be combined with `long`, `signed` and `unsigned` to alter the members' type.
 
 # Address spaces
