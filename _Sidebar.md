@@ -13,5 +13,6 @@
 * [Enumerations](https://github.com/DavidPH/GDCC/wiki/Enumerations-(ACS))
 * [Structures](https://github.com/DavidPH/GDCC/wiki/Structures-(ACS))
 * [Fixed point type](https://github.com/DavidPH/GDCC/wiki/Fixed-type-(ACS))
+* [Alternative print syntax](https://github.com/DavidPH/GDCC/wiki/Alternative-print-syntax-(ACS))
 ### Other implementation details
 * [Incompatibilities with ACS](https://github.com/DavidPH/GDCC/wiki/Incompatibilities-with-ACS)
