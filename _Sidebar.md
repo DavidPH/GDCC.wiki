@@ -12,3 +12,4 @@
 ### Extensions
 * [Enumerations](https://github.com/DavidPH/GDCC/wiki/Enumerations-(ACS))
 * [Structures](https://github.com/DavidPH/GDCC/wiki/Structures-(ACS))
+* [Fixed point type](https://github.com/DavidPH/GDCC/wiki/Fixed-type-(ACS))
