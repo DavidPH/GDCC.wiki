@@ -1,3 +1,5 @@
+While GDCC's ACS front will generally be compatible with code written for ACC, there are some exceptions.
+
 # String type
 The `str` type in ACC is effectively an alias to `int` (as are all other types). In GDCC's ACS, the `str` type is incompatible and not interchangeable with `int`. A `str` value can't be assigned to `int`, and an `int` can't be assigned to `str`. `str` can't use any of the arithmetic operators. The equal `==` and not equal `!=` operators behave identically to ACS (but only work when both values are `str`).
 
