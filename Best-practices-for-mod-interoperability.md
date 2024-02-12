@@ -1,5 +1,6 @@
 # The problem
-GDCC-CC implements the global address space (where all objects reside in and pointers point to by default) as a global array in ACS. While this allows for many features (like dynamic memory allocation, passing around pointers across libraries), it does cause issues for multiple GDCC mods loaded at the same time.
+GDCC-CC implements the global address space (where all objects reside in and pointers point to by default) as a global array in ACS. This allows for many features (like dynamic memory allocation, passing around pointers across libraries).
+This can cause issues for multiple GDCC mods loaded at the same time. While this may be perfectly acceptable for major "base" projects and their add-ons, it may be more troublesome for smaller mods or libraries aiming to be compatible with other projects.
 
 # Solutions
 To solve this, an approach that does not sacrifice many features can be used. By compiling `libc` and `libGDCC` into a separate module, and including it in the project under the name `libc.o`, only the latest `libc.o` will take precedence and all modules linking to it dynamically will use that instead. The minimum static allocation address should also be increased to leave room for mods needing it.
