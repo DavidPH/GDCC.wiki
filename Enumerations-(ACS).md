@@ -1,4 +1,4 @@
-GDCC provides enumerations as an extension to ACS, with a nearly identicsl syntax to C. Enumerations allow naming integer constants and are particularly useful for sequential constants.
+GDCC provides enumerations as an extension to ACS, with a nearly identical syntax to C. Enumerations allow naming integer constants and are particularly useful for sequential constants.
 
 Values are assigned sequentially by default starting from zero. An explicit value can also be assigned.
 ```
