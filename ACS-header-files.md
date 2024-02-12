@@ -9,6 +9,6 @@ All functions and line specials included in the above headers have their identif
 
 Some functions may return/take more than one data type (as in ZDoom's `GetActorProperty`, which may return `int`, `_Accum`/`fixed` or `string`, and `SetActorProperty` where the third parameter may equally vary, depending on the property accessed). Whenever this is the case, GDCC provides additional declarations with the proper types, where `int` is the default, `_Accum`/`fixed` is the variant suffixed `Fixed`, and `__str_ent *`/`__str` is the variant suffixed `String`.
 An example, again using ZDoom's `GetActorProperty`:
-* `GetActorProperty` has an `int` return type.
-* `GetActorPropertyFixed` has an `_Accum`/`fixed` return type.
-* `GetActorPropertyString` has a `__str_ent *`/`__str` return type.
+* `ACS_GetActorProperty` has an `int` return type.
+* `ACS_GetActorPropertyFixed` has an `_Accum`/`fixed` return type.
+* `ACS_GetActorPropertyString` has a `__str_ent *`/`__str` return type.
