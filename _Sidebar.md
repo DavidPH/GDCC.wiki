@@ -10,4 +10,5 @@
 * [Best practices for mod interoperability](https://github.com/DavidPH/GDCC/wiki/Best-practices-for-mod-interoperability)
 ## ACS front
 ### Extensions
+* [Enumerations](https://github.com/DavidPH/GDCC/wiki/Enumerations-(ACS))
 * [Structures](https://github.com/DavidPH/GDCC/wiki/Structures-(ACS))
