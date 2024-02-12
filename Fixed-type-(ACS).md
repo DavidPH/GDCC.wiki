@@ -1,6 +1,6 @@
 GDCC provides a proper fixed point type as an extension to ACS. By default, the `fixed` type and literal are simply an alias to `int`, and work identically to ACS.
 
-With a pragma, the fixed type will behave as it's own type.
+With a pragma, the `fixed` type will behave as it's own type, and fixed point literals will also be of said type.
 ```c
 function void FixedTest (void)
 {
