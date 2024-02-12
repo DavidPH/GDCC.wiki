@@ -4,6 +4,7 @@
 ### Extensions
 * [Extensions to the C language](https://github.com/DavidPH/GDCC/wiki/Extensions-to-the-C-language)
 * [Extensions to the C standard library](https://github.com/DavidPH/GDCC/wiki/Extensions-to-the-C-standard-library)
+* [ACS header files](https://github.com/DavidPH/GDCC/wiki/ACS-header-files)
 ### Other implementation details
 * [C standard compliance](https://github.com/DavidPH/GDCC/wiki/C-standard-compliance)
 ### Guides
