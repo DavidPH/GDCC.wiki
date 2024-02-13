@@ -8,6 +8,7 @@
 ### Other implementation details
 * [C standard compliance](https://github.com/DavidPH/GDCC/wiki/C-standard-compliance)
 ### Guides
+* [Getting started](https://github.com/DavidPH/GDCC/wiki/Getting-started-with-the-C-front)
 * [Best practices for mod interoperability](https://github.com/DavidPH/GDCC/wiki/Best-practices-for-mod-interoperability)
 ## ACS front
 ### Extensions
@@ -17,5 +18,4 @@
 * [Alternative print syntax](https://github.com/DavidPH/GDCC/wiki/Alternative-print-syntax-(ACS))
 * [Custom extended print functions](https://github.com/DavidPH/GDCC/wiki/Custom-extended-print-functions)
 ### Other implementation details
-* [Getting started](https://github.com/DavidPH/GDCC/wiki/Getting-started-with-the-C-front)
 * [Incompatibilities with ACS](https://github.com/DavidPH/GDCC/wiki/Incompatibilities-with-ACS)
