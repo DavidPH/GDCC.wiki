@@ -15,5 +15,6 @@
 * [Structures](https://github.com/DavidPH/GDCC/wiki/Structures-(ACS))
 * [Fixed point type](https://github.com/DavidPH/GDCC/wiki/Fixed-type-(ACS))
 * [Alternative print syntax](https://github.com/DavidPH/GDCC/wiki/Alternative-print-syntax-(ACS))
+* [Custom extended print functions](https://github.com/DavidPH/GDCC/wiki/Custom-extended-print-functions)
 ### Other implementation details
 * [Incompatibilities with ACS](https://github.com/DavidPH/GDCC/wiki/Incompatibilities-with-ACS)
