@@ -10,7 +10,7 @@ When `on`, local variables inside a block are invisible to the rest of the scrip
 ```c
 #pragma define raw <on/off>
 ```
-When `on`, `#define` macros work like those in C, allowing function-like macros with parameters, and allows macros to appear anywhere and expand to nearly any text sequence. When `off` (the default), macros behave largely identically to ACC with most of the same limitations.
+When `on`, `#define` macros work like those in C, allowing object-like macros, and allows macros to appear anywhere and expand to nearly any text sequence. When `off` (the default), macros behave largely identically to ACC with most of the same limitations.
 
 ## fixed
 ```c
