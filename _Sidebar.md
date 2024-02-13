@@ -1,5 +1,5 @@
 ## General
-[Home](https://github.com/DavidPH/GDCC/wiki)
+* [Home](https://github.com/DavidPH/GDCC/wiki)
 ## C front
 ### Extensions
 * [Extensions to the C language](https://github.com/DavidPH/GDCC/wiki/Extensions-to-the-C-language)
