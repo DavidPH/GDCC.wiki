@@ -1,5 +1,5 @@
 Let's start with compiling a pair of basic Hello World programs to get started with GDCC.
-GDCC only has a command line interface, and won't work with drag and dropping, nor with SLADE. As such, it is heavily recommended users have some basic knowledge on using the command line to be able to use GDCC efficiently.
+GDCC only has a command line interface, and won't work with drag and dropping, and unlike the ACS front, it doesn't work with SLADE either. As such, it is heavily recommended users have some basic knowledge on using the command line to be able to use GDCC's C front efficiently.
 
 # Basic example
 This is the first program we'll be compiling, which won't require any extra library linking:
@@ -13,7 +13,7 @@ This is the first program we'll be compiling, which won't require any extra libr
 [[call("ScriptS"), script("enter")]]
 void HelloWorld (void)
 {
-    // ACS function names included with the "ACS_*.h" headers have an "ACS_" prefix, to avoid conflicts with C functions.
+    // ACS function names included with the "ACS_*.h" headers have an "ACS_" prefix by default, to avoid conflicts with C functions.
     // This is the internal function to start a print.
     ACS_BeginPrint();
     
@@ -32,7 +32,7 @@ To compile this example:
 ```
 gdcc-cc --target-engine Zandronum program.c -o program.o
 ```
-`--target-engine` specifies the engine GDCC will target when compiling. `ZDoom` is another acceptable engine target. `Zandronum` is more or less the same, it simply generates extra code for initializing objects clientside, but will work fine in ZDoom and other derivatives. `-o` specifies the output filename and path. `program.o` here is the bytecode result, and is meant to be used exactly like the output from ACC would be.
+`--target-engine` specifies the engine GDCC will target when compiling. `ZDoom` is another supported engine target. `Zandronum` is more or less the same, it simply generates extra code for initializing objects clientside, but will work fine in ZDoom and other derivatives. `-o` specifies the output filename and path. `program.o` here is the bytecode result, and is meant to be used exactly like the output from ACC would be.
 
 # Example program requiring libGDCC and libc
 This program makes use of libc, which is the standard C library.
@@ -57,3 +57,5 @@ gdcc-cc --target-engine Zandronum program.c -c -o program.ir
 gdcc-ld --target-engine Zandronum libGDCC.ir libc.ir program.ir -o program.o
 ```
 There's quite a bit more going on here. `gdcc-makelib` is sort of an alias to `gdcc-cc` that can automatically compile both libGDCC and libc. The `-c` parameter means that the output will be an IR (intermediary representation) suitable for linking (but this IR is itself not ready for use with ZDoom). `gdcc-ld` is a linker that can link these IR files into an ACS bytecode module that can be used like the output of ACC would.
+
+This is quite a lot to type in every single time, this is because GDCC is designed to be used with automated build systems like Ninja and Make. It's recommended to either use those, or a simple batch/shell script to execute the commands when the project needs recompiling.
