@@ -15,7 +15,7 @@ Both are usually placed immediately before the declaration of the target objects
 ### call:
 
 For functions, argument 1 is a string that specifies the call type, and can be any of the following:
-* `StdCall` - The default, C calling convention.
+* `StdCall` - The normal C calling convention.
 * `StkCall` - The regular ACS calling convention. Does not pass the aut stack pointer and as such can't call `StdCall` functions.
 * `ScriptI` - A numbered ACS script.
 * `ScriptS` - A named ACS script.
@@ -23,7 +23,7 @@ For functions, argument 1 is a string that specifies the call type, and can be a
 * `SScriptS` - A synchronous named ACS script. Same as SScriptI but with a named script.
 * `LangASM` - ???
 
-* `LangC` - alias to `StdCall`.
+* `LangC` - alias to `StdCall`, this is the default calling convention.
 * `LangACS` - alias to `LangACS`.
 * `Script` - alias to `ScriptI`.
 * `SScript` - alias to `SScriptI`.
