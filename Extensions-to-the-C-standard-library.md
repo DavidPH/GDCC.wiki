@@ -13,8 +13,14 @@ GDCC only adds one conversion specifier of it's own, `S`, and implements all oth
 
 * If a `t` length modifier is present (`%tS`), the expected argument is of type `int` and is an index for a name to be printed. Corresponds to the `n` cast type in ACS.
 
-## __*_str variants
-Identical in functionality and return value to their non-`_str` variants, but the format string is replaced with an ACS string (`__str`/`__str_ent *`).
+## `__*_str` variants
+Identical in functionality and return value to their non-`_str` variants, but the format string is replaced with an ACS string (`__str_ars *`).
+* `__fscanf_str`
+* `__scanf_str`
+* `__sscanf_str`
+* `__vfscanf_str`
+* `__vscanf_str`
+* `__vsscanf_str`
 * `__fprintf_str`
 * `__printf_str`
 * `__snprintf_str`
@@ -24,12 +30,28 @@ Identical in functionality and return value to their non-`_str` variants, but th
 * `__vsnprintf_str`
 * `__vsprintf_str`
 
-## __nprintf
+## `strscanf`
+Identical in functionality to `sscanf`, but the read string is an ACS string (`__str_ars *`).
+* `__strscanf`
+* `__strscanf_str`
+* `__vstrscanf`
+* `__vstrscanf_str`
+
+## `__nprintf`
 Identical to `printf`, except the output is written to the native print buffer (which in Hexen ACS and ZDACS is initialized with `BeginPrint` and flushed with `EndPrint`) rather than a stream.
 * `int __nprintf(char __str_ars const *restrict format, ...)`
 * `int __nprintf_str(char __str_ars const *restrict format, ...)` - ACS string variant.
 * `int __vnprintf(char __str_ars const *restrict format, va_list arg)` - like vprintf, but writes to the native print buffer.
 * `int __vnprintf_str(char __str_ars const *restrict format, va_list arg)` - ACS string variant.
+
+## POSIX extensions
+GDCC supports POSIX `fmemopen` and `open_memstream`.
+
+## GNU extensions
+GDCC supports GNU `fopencookie`.
+
+## `__fmemopen_str`
+Like POSIX `fmemopen`, but the input buffer is an ACS string (`__str_ars *`). This only supports reading, not writing.
 
 # stdlib.h extensions
 ## String conversion functions
