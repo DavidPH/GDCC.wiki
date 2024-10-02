@@ -21,14 +21,13 @@ For functions, argument 1 is a string that specifies the call type, and can be a
 * `ScriptS` - A named ACS script.
 * `SScriptI` - A synchronous numbered ACS script. When an ACS script-type function calls a function with this call type, it will delay until the called function finishes execution.
 * `SScriptS` - A synchronous named ACS script. Same as SScriptI but with a named script.
-* `LangASM` - ???
-
-* `LangC` - alias to `StdCall`, this is the default calling convention.
-* `LangACS` - alias to `LangACS`.
 * `Script` - alias to `ScriptI`.
 * `SScript` - alias to `SScriptI`.
-
-(The following are normally not useful in user code, and simply exist to declare native ACS functions, like p-code functions, ACS extension functions and line specials)
+The `Lang` maps are primarily for internal use, and not intended for usage in user code. These are distinct for typing purposes compared to what they map to.
+* `LangASM` - alias to `StdCall`.
+* `LangC` - alias to `StdCall`, this is the default calling convention.
+* `LangACS` - alias to `LangACS`.
+The following are normally not useful in user code, and simply exist to declare native ACS functions, like p-code functions, ACS extension functions and line specials.
 * `AsmFunc` - instructions (p-codes as per the ZDoom definition) that behave similarly to functions. Requires an address attribute specifying the instruction number.
 * `Native` - ACS extension function (ACSF as per the ZDoom definition). Requires an address attribute specifying the function number.
 * `Special` - Line special. Requires an address attribute specifying the line special number.
@@ -95,7 +94,7 @@ For `ScriptS` or `SScriptS` functions, arg 1 is a string specifying the script n
 For objects and functions, argument 1 is a string that specifies the language linkage, and can be any of the following:
 * `C` - The default linkage.
 * `ACS` - Normally, GDCC does some name mangling that may prevent the function/object from being found outside of GDCC-compiled modules. This linkage disables that, and the identifier of the object will match it's linking name.
-* `ASM` - ???
+* `ASM` - Behaves identically to `ACS` linkage.
 
 ## Other attributes
 ### return:
@@ -118,7 +117,7 @@ GDCC supports both Embedded C fixed point data types:
 
 It also introduces a couple other types of it's own:
 
-* `__str_ent *` / `__str` - Pointer to the ACS string table. Equivalent to the string type in ACS. String literals of this type must be prefixed with the letter `s`, like so: `s"string"`. An uppercase S instead means explicitly of type `char[]` like in C.
+* `__str_ent *` / `__str` - Pointer to the ACS string table. Equivalent to the string type in ACS. String literals of this type must be prefixed with the letter `s`, like so: `s"string"`. Using `c` instead means explicitly of type `char[]` like in C.
 
 * `__str_ent` - Abstract type that simply exists to represent ACS string table pointers as pointers.
 
@@ -199,7 +198,7 @@ Otherwise, when `OFF` (the default), floating point literals are handled as norm
 ```c
 #pragma GDCC STRENT_LITERAL <ON/OFF>
 ```
-When `ON`, all string literals that aren't suffixed with `S` (for `char[]` type), are interpreted as being of `__str_ent` type.
+When `ON`, all string literals that aren't suffixed with `c` (for `char[]` type), are interpreted as being of `__str_ent` type.
 Otherwise, when `OFF` (the default), string literals are handled as normal in C.
 
 ### GDCC state
