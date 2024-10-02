@@ -141,7 +141,7 @@ However address spaces allow storing objects in **loc**al ("script" scope) **mod
 * `__mod_ars`
 * `__hub_ars`
 * `__gbl_ars`
-* `__str_ars` - the result of `__str` plus an integer. A pointer to an ACS string plus an offset into that string. Comparatively useful.
+* `__str_ars` - the result of `__str` plus an integer. A pointer to an ACS string plus an offset into that string. `__str` can be implicitly promoted to this.
 
 `arr` types allocate only one array of their type. These require an `__addrdef` to actually reserve the relevant array, and then the defined address space can be used as usual.
 * `__loc_arr` - Useful for local function arrays.
