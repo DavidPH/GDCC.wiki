@@ -4,6 +4,7 @@ The currently available headers are as follows:
 * `ACS_ZDoom.h` - Includes `ACS_Hexen.h`, plus GZDoom (and derivatives thereof) functions and line specials.
 * `ACS_Zandronum.h` - Includes `ACS_ZDoom.h`, plus Zandronum-specific functions and line specials.
 * `ACS_GLOOME.h` - Includes `ACS_Zandronum.h`, plus GLOOME-specific functions.
+* `ACS_K8Vavoom.h` - Includes `ACS_Zandronum.h`, plus K8Vavoom-specific functions.
 
 All functions and line specials included in the above headers have their identifiers prefixed with `ACS_`. Defining a macro named `ACS_SHORT_NAMES` before including any of the headers will disable this prefix.
 
