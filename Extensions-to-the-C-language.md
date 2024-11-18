@@ -27,7 +27,7 @@ For functions, argument 1 is a string that specifies the call type, and can be a
 The `Lang` maps are primarily for internal use, and not intended for usage in user code. These are distinct for typing purposes compared to what they map to.
 * `LangASM` - alias to `StdCall`.
 * `LangC` - alias to `StdCall`, this is the default calling convention.
-* `LangACS` - alias to `LangACS`.
+* `LangACS` - alias to `StkCall`.
 
 The following are normally not useful in user code, and simply exist to declare native ACS functions, like p-code functions, ACS extension functions and line specials.
 * `AsmFunc` - instructions (p-codes as per the ZDoom definition) that behave similarly to functions. Requires an address attribute specifying the instruction number.
